@@ -14,14 +14,18 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Start Here
 
-> **Session catch-up.** Last updated 2026-11-17.
+> **Session catch-up.** Last updated 2026-11-24.
 
 **Live:** https://valet-overdrive-portfolio.vercel.app
 **Vercel project:** `pringles1/valet-overdrive-portfolio`, connected to
 `github.com/pringles344/portfolio`.
+**Local repo:** `/Volumes/A/Projects/valet-portfolio`
+**Game project:** `/Volumes/A/Projects/valet` — a separate folder, currently without a
+git repo. Older notes referencing `/Volumes/PRITOMUSB/...` are historical; use these
+paths.
 
 **State:** built, deployed, and verified. Four routes (`/`, `/devlog`, `/roadmap`,
-`/design`) plus one static page per dev log entry. Six entries published. Pushing to
+`/design`) plus one static page per dev log entry. Seven entries published. Pushing to
 `main` auto-deploys.
 
 **Verify before trusting any of the above:**
@@ -30,7 +34,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 npm run build
 ```
 
-Must pass. Takes about a dozen seconds.
+Must pass. Previously took ~12 seconds with a warm cache. Node and npm are on PATH
+here; confirm with `node --version` and `npm --version` rather than trusting a pinned
+path.
 
 **Where things live:**
 
@@ -38,30 +44,28 @@ Must pass. Takes about a dozen seconds.
 |---|---|
 | `content/devlog/*.md` | Dev log entries. One file per entry. |
 | `content/design/design-doc.md` | The design document. |
-| `src/lib/roadmap.ts` | Milestone data, mirrors the game repo. |
-| `/Volumes/PRITOMUSB/RiderData/skills/portfolio-content/` | The workflow for adding entries. |
+| `src/lib/roadmap.ts` | Milestone data, mirrors the game repo's milestone list. |
 
 **Standing gotchas:**
 
 - `new Date()` is rejected during prerender. Hardcode values.
 - The volume was exFAT until 2026-11-16 and is now APFS. The AppleDouble `._*` problems
-  described in the older dev log entries are historical — there is no cleanup step
-  anymore, and `predev`/`prebuild` have been removed.
+  in older dev log entries are historical — there is no cleanup step, and `predev` /
+  `prebuild` have been removed.
 - ESLint is 10.x. `eslint-plugin-react`, `eslint-plugin-import`, and
   `eslint-plugin-jsx-a11y` still declare a `<=9` peer range, so `npm ci` prints
   `ERESOLVE overriding peer dependency` warnings. This is expected — the TS,
-  `react-hooks`, `jsx-a11y`, and `@next/next` rules all pass under 10. Do not downgrade
-  ESLint to silence the warnings.
+  `react-hooks`, `jsx-a11y`, and `@next/next` rules all pass under 10. Keep ESLint at 10.
 
 ## What this repo is
 
 The portfolio site and living development record for **Valet Overdrive**, a turn-based
-2D valet parking puzzle game built in Godot 4.7. The game lives in a **separate
-repository** at `/Volumes/PRITOMUSB/RiderProjects/valet`. This repo only documents it.
+2D valet parking puzzle game built in Godot 4.7. The game lives in a separate folder at
+`/Volumes/A/Projects/valet`. This repo only documents it.
 
 ## Non-negotiables
 
-- **Content is data, not code.** Adding a dev log entry must mean adding one file to
+- **Content is data, not code.** Adding a dev log entry means adding one file to
   `content/devlog/`. Never create a route by hand for a new entry.
 - **The roadmap is the source of truth.** `src/lib/roadmap.ts` mirrors the game
   repository's milestone list. When a milestone ships in the engine, update it here in
@@ -96,17 +100,8 @@ Always go through npm, so the scripts in `package.json` stay the documented entr
 
 ## Environment note
 
-The repo lives on an APFS volume (`/Volumes/PRITOMUSB`), reformatted from exFAT on
-2026-11-16. The `._*` AppleDouble files that used to corrupt `.git/objects/pack/` and
-`.next/cache/turbopack/` are no longer created, so the old
-`find . -name '._*' -delete` cleanup and the `predev`/`prebuild` hooks are gone.
-
-Measured on this volume with a warm npm cache:
-
-| Step | Time |
-|---|---|
-| `npm ci` (22,821 files, 472 MB) | ~10 s |
-| `npm run build` | ~12 s |
-
-Node is not in this repo: it lives at `/Volumes/PRITOMUSB/RiderData/nodejs/bin`
-(Node 26, npm 12) and is not on PATH in non-interactive shells.
+The repo lives on `/Volumes/A`, an APFS volume. The `._*` AppleDouble files that used
+to corrupt `.git/objects/pack/` and `.next/cache/turbopack/` belong to the old exFAT
+volume and are no longer produced. Node and npm are available on PATH in this
+environment; check their versions at the start of a session instead of assuming a
+fixed install location.
