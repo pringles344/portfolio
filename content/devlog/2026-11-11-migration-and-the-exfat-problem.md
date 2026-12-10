@@ -6,8 +6,8 @@ tags: ["tooling", "migration", "git"]
 status: "shipped"
 ---
 
-The first session lived in VS Code with the Cline extension. This one is Rider. The
-code came across fine. The *repository* did not.
+The first session lived in VS Code. This one is Rider. The code came across fine. The
+*repository* did not.
 
 ## The pack file that wasn't
 
@@ -39,7 +39,7 @@ cleanup command is now documented in the repo so it can be re-run.
 
 ## The design document was lying
 
-`AGENTS.md` had a section titled "Source Code Files" listing:
+The design document had a section titled "Source Code Files" listing:
 
 ```
 src/ainvoke.py — Main entry point
@@ -56,7 +56,7 @@ This is a Godot game. There is no Python. Those lines were pasted from an unrela
 card-game template and never removed.
 
 There was also a direct contradiction: `DEV_PLAN.md` said "isometric" in five places,
-`AGENTS.md` said "2D mode (NOT isometric)" twice, and the code used a plain square
+The same document said "2D mode (NOT isometric)" twice, and the code used a plain square
 grid at 76×38 pixels.
 
 Both were fixed. The docs are now internally consistent, and the milestone table

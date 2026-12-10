@@ -1,10 +1,9 @@
 export const site = {
   name: "Valet Overdrive",
-  tagline: "A turn-based valet parking puzzle, built in the open.",
+  tagline: "A turn-based valet parking puzzle, one shift at a time.",
   description:
-    "Dev log and design record for Valet Overdrive — a 2D tile-based parking puzzle game built in Godot 4.7.",
+    "Dev log and design record for Valet Overdrive — a 2.5D parking puzzle built in Godot 4.7.",
   url: "https://valet-overdrive.vercel.app",
-  repo: "https://github.com/pringles344/Valet",
   author: "pringles344",
   status: "In development",
   started: "2026-11-05",

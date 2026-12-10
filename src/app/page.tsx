@@ -4,25 +4,18 @@ import { progress, phases } from "@/lib/roadmap";
 import { site } from "@/lib/site";
 import { PostCard } from "@/components/post-card";
 
-const stats = [
-  { value: "3", unit: "⚡", label: "Energy per turn" },
-  { value: "10", unit: "", label: "Turns per shift" },
-  { value: "76×38", unit: "px", label: "Tile size" },
-  { value: String(progress.total), unit: "", label: "Milestones planned" },
-];
-
 const pillars = [
   {
     title: "The lot is the level",
-    body: "You do not drive through a designed maze. You buy asphalt one tile at a time and live with the shape it makes.",
+    body: "Place stalls, crossings, planters, and kerbs. The layout you build becomes the puzzle you have to drive.",
   },
   {
-    title: "Hazards are weights",
-    body: "A pothole is not a picture. It is a multiplier in the search graph. The navigation mesh and the art are the same object.",
+    title: "Distance is the cost",
+    body: "Driving farther uses more of the shift clock. A close stall is quick; a crowded lot makes every route matter.",
   },
   {
-    title: "Every action is a decision",
-    body: "Three energy, three moves, ten turns. The pressure comes from scarcity, not from a timer.",
+    title: "Built and verified",
+    body: "The roadmap tracks what has landed in Godot. A design or prototype only counts when the game has it.",
   },
 ];
 
@@ -36,121 +29,77 @@ export default function Home() {
 
   return (
     <>
-      {/* --- Hero ------------------------------------------------------- */}
-      <section className="relative overflow-hidden border-b border-line/70">
-        <div className="bay-lines pointer-events-none absolute inset-0" aria-hidden />
-        <div
-          className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[46rem] -translate-x-1/2 rounded-full bg-hazard/10 blur-[110px]"
-          aria-hidden
-        />
-
-        <div className="relative mx-auto grid max-w-6xl gap-14 px-5 pb-20 pt-20 sm:px-8 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-16 lg:pb-28 lg:pt-28">
-          <div className="rise">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-go/40 bg-go/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-go">
-                <span className="size-1.5 animate-pulse rounded-full bg-go" aria-hidden />
-                {site.status}
-              </span>
-              <span className="label text-chalk-faint">
-                {site.engine} · Since {new Date(site.started).getFullYear()}
-              </span>
-            </div>
-
-            <h1 className="display mt-8 text-[clamp(2.75rem,7vw,4.75rem)] text-chalk">
-              Valet
-              <br />
-              <span className="text-hazard">Overdrive</span>
-            </h1>
-
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-chalk-dim">
-              A turn-based parking puzzle about scarcity. You build the lot, you park
-              the cars, and you try to get them out again before their patience runs
-              out — on three energy a turn.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link
-                href="/devlog"
-                className="inline-flex items-center gap-2 rounded-lg bg-hazard px-5 py-3 text-sm font-semibold text-lot-950 transition-transform hover:-translate-y-0.5"
-              >
-                Read the dev log
-                <svg viewBox="0 0 16 16" className="size-4" fill="none" aria-hidden>
-                  <path
-                    d="M3 8h10M9 4l4 4-4 4"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
-              <Link
-                href="/roadmap"
-                className="inline-flex items-center gap-2 rounded-lg border border-line bg-lot-900 px-5 py-3 text-sm font-medium text-chalk transition-colors hover:border-chalk/30 hover:bg-lot-850"
-              >
-                See the roadmap
-              </Link>
-            </div>
+      {/* --- Neumorphic project overview --- */}
+      <section className="home-hero mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <div className="home-hero-content">
+          <div className="home-kicker">
+            <span>{site.status}</span>
+            <span>{site.engine} · 2.5D parking puzzle</span>
           </div>
 
-          {/* Status board */}
-          <div className="rise [animation-delay:120ms]">
-            <div className="relative overflow-hidden rounded-xl border border-line bg-lot-900/90 shadow-2xl shadow-black/40">
-              <div className="hazard-tape h-1.5 opacity-80" aria-hidden />
-              <div className="p-6">
-                <div className="flex items-center justify-between">
-                  <p className="label text-chalk-faint">Shift status</p>
-                  <span className="font-mono text-[10px] text-chalk-faint">
-                    PHASE {phases[0].id}
-                  </span>
-                </div>
+          <h1 className="home-title">
+            Valet<br />
+            <span>Overdrive</span>
+          </h1>
 
-                <p className="mt-4 text-2xl font-semibold tracking-tight text-chalk">
-                  {phases[0].name}
-                </p>
+          <p className="home-description">
+            Build the lot. Park the cars. Make every drive count before the shift
+            clock runs out.
+          </p>
 
-                <div className="mt-6 flex items-end justify-between">
-                  <div>
-                    <span className="display text-4xl text-hazard">
-                      {progress.shipped}
-                    </span>
-                    <span className="display text-2xl text-chalk-faint">
-                      /{progress.total}
-                    </span>
-                  </div>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-chalk-dim">
-                    milestones shipped
-                  </span>
-                </div>
+          <div className="home-actions">
+            <Link href="/devlog" className="home-action-primary">
+              Read the dev log
+              <svg viewBox="0 0 16 16" className="size-4" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+            <Link href="/roadmap" className="home-action-secondary">
+              See the roadmap
+            </Link>
+          </div>
 
-                <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-lot-800">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-hazard-deep to-hazard"
-                    style={{ width: `${progress.percent}%` }}
-                  />
-                </div>
-
-                <dl className="mt-7 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-line/70 pt-6">
-                  {stats.map((s) => (
-                    <div key={s.label}>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-chalk-faint">
-                        {s.label}
-                      </dt>
-                      <dd className="mt-1 text-lg font-semibold text-chalk">
-                        {s.value}
-                        {s.unit && (
-                          <span className="ml-0.5 text-xs font-normal text-chalk-faint">
-                            {s.unit}
-                          </span>
-                        )}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </div>
+          <div className="home-meta" aria-label="Game details">
+            <span>Drive-driven shift clock</span>
+            <span>Modular parking lots</span>
           </div>
         </div>
+
+        <aside className="home-status-card" aria-label="Project progress">
+          <div className="home-status-head">
+            <span className="home-status-label">Roadmap status</span>
+            <span className="home-status-live">{site.status}</span>
+          </div>
+          <h2 className="home-status-title">{phases[0].name}</h2>
+          <div className="home-progress-copy">
+            <span className="home-status-value">Overall progress</span>
+            <strong>{progress.percent}%</strong>
+          </div>
+          <div
+            className="home-progress-track"
+            role="progressbar"
+            aria-label="Roadmap completion"
+            aria-valuenow={progress.percent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
+            <div className="home-progress-fill" style={{ width: `${progress.percent}%` }} />
+          </div>
+          <div className="home-progress-copy">
+            <span className="home-status-value">Milestones shipped</span>
+            <strong>{progress.shipped} / {progress.total}</strong>
+          </div>
+          <dl className="home-status-details">
+            <div>
+              <dt>Engine</dt>
+              <dd>{site.engine}</dd>
+            </div>
+            <div>
+              <dt>Phases</dt>
+              <dd>{phases.length}</dd>
+            </div>
+          </dl>
+        </aside>
       </section>
 
       {/* --- Pillars ---------------------------------------------------- */}

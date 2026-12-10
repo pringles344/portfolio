@@ -16,10 +16,8 @@ engine sees a project root that is full of markdown files it does not care about
 
 ```
 Valet/                    ← repo root
-├── AGENTS.md
 ├── README.md
 ├── DEV_PLAN.md
-├── CI-CLINE-SETUP.md
 ├── Game/                 ← Godot project root
 │   ├── project.godot
 │   ├── main.tscn
@@ -33,10 +31,6 @@ The rule I used: **if the engine needs it, it goes in `Game/`. If a human reads 
 stays at the root.**
 
 ## What deliberately did not move
-
-**`AGENTS.md` stayed at the root.** Agent tooling discovers instructions by walking up
-from the working directory looking for `AGENTS.md`. Burying it inside `Game/` would
-mean the agent silently stops reading the design document.
 
 **`.gitignore` stayed at the root.** A `.gitignore` only applies to its own directory
 and below. Moving it into `Game/` would leave the root unguarded.

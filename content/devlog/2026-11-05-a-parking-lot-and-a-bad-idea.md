@@ -16,8 +16,8 @@ celebrates every scoring event. None of that is small.
 ## What got written first
 
 The project started with a design document before a single line of code. Two documents,
-actually — `AGENTS.md` as the living spec and `DEV_PLAN.md` as a granular breakdown of
-21 milestones across five phases.
+actually — a living design spec and a granular breakdown of 21 milestones across five
+phases.
 
 Then came the first four scripts:
 

@@ -8,8 +8,8 @@ export function SiteFooter() {
         <div className="flex flex-col gap-10 sm:flex-row sm:justify-between">
           <div className="max-w-sm">
             <div className="flex items-center gap-2.5">
-              <span className="grid size-7 place-items-center rounded-[5px] border border-hazard/50 bg-hazard/10 font-mono text-xs font-bold text-hazard">
-                P
+              <span className="neumo-mark grid size-7 place-items-center font-mono text-[9px] font-bold tracking-tighter text-go">
+                VO
               </span>
               <span className="text-sm font-semibold text-chalk">
                 {site.name}
@@ -38,18 +38,8 @@ export function SiteFooter() {
               </ul>
             </div>
             <div>
-              <p className="label text-chalk-faint">Elsewhere</p>
+              <p className="label text-chalk-faint">Game stack</p>
               <ul className="mt-4 space-y-2.5">
-                <li>
-                  <a
-                    href={site.repo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-sm text-chalk-dim transition-colors hover:text-hazard"
-                  >
-                    Source
-                  </a>
-                </li>
                 <li>
                   <span className="text-sm text-chalk-faint">
                     {site.engine}
