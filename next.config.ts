@@ -15,4 +15,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default tempoNextjsPlugin()(nextConfig);
+// tempo-sdk's NextConfigLike is looser than Next 16's NextConfig types; cast at the boundary.
+export default tempoNextjsPlugin()(
+  nextConfig as unknown as Parameters<ReturnType<typeof tempoNextjsPlugin>>[0],
+);
