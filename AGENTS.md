@@ -16,7 +16,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 > **Session catch-up.** Last updated 2026-11-24.
 
-**Live:** https://valet-overdrive-portfolio.vercel.app
+**Live:** https://pringles344.vercel.app
 **Vercel project:** `pringles1/valet-overdrive-portfolio`, connected to
 `github.com/pringles344/portfolio`.
 **Local repo:** `/Volumes/A/Projects/valet-portfolio`
