@@ -37,8 +37,8 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="grain flex min-h-full flex-col">
-        <div className="relative z-10 flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col">
+        <div className="site-shell flex min-h-full flex-col">
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />

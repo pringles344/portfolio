@@ -1,6 +1,6 @@
 ---
 title: "Valet Overdrive — design document"
-summary: "The game design document, distilled from the repository's AGENTS.md."
+summary: "The game design document, distilled from the original project notes."
 ---
 
 ## Overview
@@ -133,8 +133,3 @@ deciding where the modules go.
 
 **Two currencies, never shared.** Stars carry across the week; tips are spent in the
 shop. Mixing them would collapse two different decisions into one.
-
----
-
-*Source of truth: `AGENTS.md` in the game repository. This page is a presentation
-layer over that document.*
